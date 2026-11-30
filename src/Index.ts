@@ -230,49 +230,6 @@ function tampilBaris(M: Mahasiswa): void {
   console.log(`${M.id} | ${M.nama} | Nilai: ${M.nilaiAkhir.toFixed(2)} | ${M.huruf} | ${M.lulus ? "Lulus" : "Tidak Lulus"}`);
 }
 
-// ===================== FITUR CRUD =====================
-// Meminta data mahasiswa dari user; mengembalikan null jika input tidak valid
-async function inputData(): Promise<InputMahasiswa | null> {
-  const Nama: string = (await Tanya("Nama mahasiswa: ")).trim();
-  const Tugas: number = keAngka(await Tanya("Nilai Tugas (0-100): "));
-  const UTS: number = keAngka(await Tanya("Nilai UTS (0-100): "));
-  const UAS: number = keAngka(await Tanya("Nilai UAS (0-100): "));
-  const Hadir: number = keAngka(await Tanya("Pertemuan hadir (0-8): "));
-  const Remedi: number = keAngka(await Tanya("Jumlah remidi yang sudah diambil: "));
-  // Mengubah jawaban user menjadi boolean agar mudah diproses
-  const Aktif: boolean = (await Tanya("Aktif di kelas? (iya/tidak): ")).trim().toLowerCase() === "iya";
-
-  if (Nama === "" || !validasiInput(Tugas, UTS, UAS, Hadir, Remedi)) {
-    return null;
-  }
-  return { nama: Nama, tugas: Tugas, uts: UTS, uas: UAS, hadir: Hadir, remidi: Remedi, aktif: Aktif };
-}
-
-// CREATE: menambah data mahasiswa baru
-async function tambahData(): Promise<void> {
-  const Id: string = (await Tanya("NIM: ")).trim();
-  if (Id === "") {
-    console.log("Input tidak valid");
-    return;
-  }
-  // Cek NIM duplikat
-  if (dataMahasiswa.find((M) => M.id === Id)) {
-    console.log("NIM sudah terdaftar");
-    return;
-  }
-
-  const Data = await inputData();
-  if (Data === null) {
-    console.log("Input tidak valid");
-    return;
-  }
-
-  const Baru: Mahasiswa = buatMahasiswa(Id, Data);
-  dataMahasiswa.push(Baru);
-  console.log("\nData berhasil ditambahkan.");
-  tampilDetail(Baru);
-}
-
 // ===================== MENU UTAMA =====================
 function tampilMenu(): void {
   console.log("\n===== SISTEM MANAJEMEN NILAI MAHASISWA =====");
