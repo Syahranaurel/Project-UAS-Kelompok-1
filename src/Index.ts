@@ -230,6 +230,31 @@ function tampilBaris(M: Mahasiswa): void {
   console.log(`${M.id} | ${M.nama} | Nilai: ${M.nilaiAkhir.toFixed(2)} | ${M.huruf} | ${M.lulus ? "Lulus" : "Tidak Lulus"}`);
 }
 
+// CREATE: menambah data mahasiswa baru
+async function tambahData(): Promise<void> {
+  const Id: string = (await Tanya("NIM: ")).trim();
+  if (Id === "") {
+    console.log("Input tidak valid");
+    return;
+  }
+  // Cek NIM duplikat
+  if (dataMahasiswa.find((M) => M.id === Id)) {
+    console.log("NIM sudah terdaftar");
+    return;
+  }
+
+  const Data = await inputData();
+  if (Data === null) {
+    console.log("Input tidak valid");
+    return;
+  }
+
+  const Baru: Mahasiswa = buatMahasiswa(Id, Data);
+  dataMahasiswa.push(Baru);
+  console.log("\nData berhasil ditambahkan.");
+  tampilDetail(Baru);
+}
+
 // ===================== MENU UTAMA =====================
 function tampilMenu(): void {
   console.log("\n===== SISTEM MANAJEMEN NILAI MAHASISWA =====");
