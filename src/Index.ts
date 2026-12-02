@@ -288,6 +288,25 @@ async function tambahData(): Promise<void> {
   tampilDetail(Baru);
 }
 
+// READ: menampilkan seluruh data
+function tampilSemuaData(): void {
+  if (dataMahasiswa.length === 0) {
+    console.log("Belum ada data");
+    return;
+  }
+  console.log("\n=== DAFTAR MAHASISWA ===");
+  for (let i = 0; i < dataMahasiswa.length; i++) {
+    const mahasiswa = dataMahasiswa[i]!;
+    console.log(`${i + 1}. ${mahasiswa.id} | ${mahasiswa.nama} | Nilai: ${mahasiswa.nilaiAkhir.toFixed(2)} | ${mahasiswa.huruf} | ${mahasiswa.lulus ? "Lulus" : "Tidak Lulus"}`);
+    // Garis pemisah setiap 5 data
+    if ((i + 1) % 5 === 0 && i + 1 < dataMahasiswa.length) {
+      console.log("-----");
+    }
+  }
+  console.log("\n=== STATISTIK KELAS ===");
+  statistikKelas();
+}
+
 // READ: menampilkan detail satu mahasiswa berdasarkan NIM
 async function detailData(): Promise<void> {
   const Id: string = (await Tanya("Masukkan NIM: ")).trim();
