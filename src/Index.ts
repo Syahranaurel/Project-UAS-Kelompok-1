@@ -229,6 +229,23 @@ function tampilDetail(M: Mahasiswa): void {
 function tampilBaris(M: Mahasiswa): void {
   console.log(`${M.id} | ${M.nama} | Nilai: ${M.nilaiAkhir.toFixed(2)} | ${M.huruf} | ${M.lulus ? "Lulus" : "Tidak Lulus"}`);
 }
+// Menampilkan statistik kelas dari seluruh data
+function statistikKelas(): void {
+  let Total: number = 0;
+  let JumlahLulus: number = 0;
+  let Tertinggi: Mahasiswa = dataMahasiswa[0]!;
+
+  for (const M of dataMahasiswa) {
+    Total += M.nilaiAkhir;
+    if (M.lulus) JumlahLulus++;
+    if (M.nilaiAkhir > Tertinggi.nilaiAkhir) Tertinggi = M;
+  }
+
+  console.log(`Rata-rata nilai akhir : ${(Total / dataMahasiswa.length).toFixed(2)}`);
+  console.log(`Lulus / Tidak Lulus   : ${JumlahLulus} / ${dataMahasiswa.length - JumlahLulus}`);
+  console.log(`Nilai tertinggi       : ${Tertinggi.nama} (${Tertinggi.nilaiAkhir.toFixed(2)})`);
+}
+
 // ===================== FITUR CRUD =====================
 // Meminta data mahasiswa dari user; mengembalikan null jika input tidak valid
 async function inputData(): Promise<InputMahasiswa | null> {
@@ -269,6 +286,37 @@ async function tambahData(): Promise<void> {
   dataMahasiswa.push(Baru);
   console.log("\nData berhasil ditambahkan.");
   tampilDetail(Baru);
+}
+
+// READ: menampilkan seluruh data
+function tampilSemuaData(): void {
+  if (dataMahasiswa.length === 0) {
+    console.log("Belum ada data");
+    return;
+  }
+  console.log("\n=== DAFTAR MAHASISWA ===");
+  for (let i = 0; i < dataMahasiswa.length; i++) {
+    const mahasiswa = dataMahasiswa[i]!;
+    console.log(`${i + 1}. ${mahasiswa.id} | ${mahasiswa.nama} | Nilai: ${mahasiswa.nilaiAkhir.toFixed(2)} | ${mahasiswa.huruf} | ${mahasiswa.lulus ? "Lulus" : "Tidak Lulus"}`);
+    // Garis pemisah setiap 5 data
+    if ((i + 1) % 5 === 0 && i + 1 < dataMahasiswa.length) {
+      console.log("-----");
+    }
+  }
+  console.log("\n=== STATISTIK KELAS ===");
+  statistikKelas();
+}
+
+// READ: menampilkan detail satu mahasiswa berdasarkan NIM
+async function detailData(): Promise<void> {
+  const Id: string = (await Tanya("Masukkan NIM: ")).trim();
+  const Ketemu = dataMahasiswa.find((M) => M.id === Id);
+  if (Ketemu) {
+    console.log("");
+    tampilDetail(Ketemu);
+  } else {
+    console.log("Data tidak ditemukan");
+  }
 }
 
 // ===================== MENU UTAMA =====================
