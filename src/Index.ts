@@ -271,6 +271,18 @@ async function tambahData(): Promise<void> {
   tampilDetail(Baru);
 }
 
+// READ: menampilkan detail satu mahasiswa berdasarkan NIM
+async function detailData(): Promise<void> {
+  const Id: string = (await Tanya("Masukkan NIM: ")).trim();
+  const Ketemu = dataMahasiswa.find((M) => M.id === Id);
+  if (Ketemu) {
+    console.log("");
+    tampilDetail(Ketemu);
+  } else {
+    console.log("Data tidak ditemukan");
+  }
+}
+
 // ===================== MENU UTAMA =====================
 function tampilMenu(): void {
   console.log("\n===== SISTEM MANAJEMEN NILAI MAHASISWA =====");
