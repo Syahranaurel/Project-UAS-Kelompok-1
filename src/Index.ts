@@ -370,6 +370,23 @@ const DaftarFilter: string[] = ["semua", "a", "b", "c", "d", "e", "lulus", "tida
 // Memeriksa apakah pilihan filter yang diketik pengguna termasuk daftar yang valid
 function filterValid(Filter: string): boolean {
   return DaftarFilter.includes(Filter);
+
+}
+// Memeriksa apakah satu mahasiswa cocok dengan filter tambahan
+function cocokFilter(M: Mahasiswa, Filter: string): boolean {
+  // Filter "semua": seluruh data lolos tanpa syarat tambahan
+  if (Filter === "semua") {
+    return true;
+  }
+  // Filter status kelulusan
+  if (Filter === "lulus") {
+    return M.lulus;
+  }
+  if (Filter === "tidak lulus") {
+    return !M.lulus;
+  }
+  // Selain itu dianggap filter huruf mutu (A sampai E)
+  return M.huruf.toLowerCase() === Filter;
 }
 
 // ===================== MENU UTAMA =====================
