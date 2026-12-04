@@ -389,6 +389,26 @@ function cocokFilter(M: Mahasiswa, Filter: string): boolean {
   return M.huruf.toLowerCase() === Filter;
 }
 
+// SEARCH: mencari data berdasarkan kata kunci nama dan filter tambahan
+async function cariData(): Promise<void> {
+  const Kata: string = (await Tanya("Kata kunci nama: ")).trim().toLowerCase();
+  const Filter: string = (await Tanya("Filter (semua/A/B/C/D/E/lulus/tidak lulus): ")).trim().toLowerCase();
+  if (!filterValid(Filter)) {
+    console.log("Filter tidak valid. Pilih: semua/A/B/C/D/E/lulus/tidak lulus");
+    return;
+  }
+  const Hasil: Mahasiswa[] = dataMahasiswa.filter(
+    (M) => M.nama.toLowerCase().includes(Kata) && cocokFilter(M, Filter)
+  );
+
+  if (Hasil.length === 0) {
+    console.log("Tidak ada data yang cocok");
+    return;
+  }
+  console.log(`\nDitemukan ${Hasil.length} data:`);
+  Hasil.forEach((M) => tampilBaris(M));
+}
+
 // ===================== MENU UTAMA =====================
 function tampilMenu(): void {
   console.log("\n===== SISTEM MANAJEMEN NILAI MAHASISWA =====");
