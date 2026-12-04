@@ -326,6 +326,19 @@ async function hapusData(): Promise<void> {
     console.log("Data tidak ditemukan");
     return;
   }
+  
+  console.log("\nData yang akan dihapus:");
+  tampilDetail(dataMahasiswa[Posisi]!);
+
+  const Konfirmasi: string = (await Tanya("Yakin hapus? (Y/N): ")).trim().toUpperCase();
+  if (Konfirmasi === "Y") {
+    dataMahasiswa.splice(Posisi, 1);
+    console.log("Data berhasil dihapus.");
+  } else {
+    console.log("Penghapusan dibatalkan.");
+  }
+}
+
 // ===================== MENU UTAMA =====================
 function tampilMenu(): void {
   console.log("\n===== SISTEM MANAJEMEN NILAI MAHASISWA =====");
