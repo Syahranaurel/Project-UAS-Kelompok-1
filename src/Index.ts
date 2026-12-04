@@ -318,6 +318,31 @@ async function detailData(): Promise<void> {
     console.log("Data tidak ditemukan");
   }
 }
+
+// UPDATE: mengubah data mahasiswa berdasarkan NIM
+async function ubahData(): Promise<void> {
+  const Id: string = (await Tanya("Masukkan NIM yang akan diubah: ")).trim();
+  const Posisi: number = dataMahasiswa.findIndex((M) => M.id === Id);
+  if (Posisi === -1) {
+    console.log("Data tidak ditemukan");
+    return;
+  }
+
+  console.log("\nData lama:");
+  tampilDetail(dataMahasiswa[Posisi]!);
+  console.log("\nMasukkan data baru:");
+
+  const Data = await inputData();
+  if (Data === null) {
+    console.log("Input tidak valid, data lama tidak diubah");
+    return;
+  }
+
+  dataMahasiswa[Posisi] = buatMahasiswa(Id, Data);
+  console.log("\nData berhasil diubah.");
+  tampilDetail(dataMahasiswa[Posisi]);
+}
+
 // DELETE: menghapus data mahasiswa berdasarkan NIM dengan konfirmasi
 async function hapusData(): Promise<void> {
   const Id: string = (await Tanya("Masukkan NIM yang akan dihapus: ")).trim();
