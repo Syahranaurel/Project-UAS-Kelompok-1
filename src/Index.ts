@@ -319,6 +319,97 @@ async function detailData(): Promise<void> {
   }
 }
 
+// UPDATE: mengubah data mahasiswa berdasarkan NIM
+async function ubahData(): Promise<void> {
+  const Id: string = (await Tanya("Masukkan NIM yang akan diubah: ")).trim();
+  const Posisi: number = dataMahasiswa.findIndex((M) => M.id === Id);
+  if (Posisi === -1) {
+    console.log("Data tidak ditemukan");
+    return;
+  }
+
+  console.log("\nData lama:");
+  tampilDetail(dataMahasiswa[Posisi]!);
+  console.log("\nMasukkan data baru:");
+
+  const Data = await inputData();
+  if (Data === null) {
+    console.log("Input tidak valid, data lama tidak diubah");
+    return;
+  }
+
+  dataMahasiswa[Posisi] = buatMahasiswa(Id, Data);
+  console.log("\nData berhasil diubah.");
+  tampilDetail(dataMahasiswa[Posisi]);
+}
+
+// DELETE: menghapus data mahasiswa berdasarkan NIM dengan konfirmasi
+async function hapusData(): Promise<void> {
+  const Id: string = (await Tanya("Masukkan NIM yang akan dihapus: ")).trim();
+  const Posisi: number = dataMahasiswa.findIndex((M) => M.id === Id);
+  if (Posisi === -1) {
+    console.log("Data tidak ditemukan");
+    return;
+  }
+  
+  console.log("\nData yang akan dihapus:");
+  tampilDetail(dataMahasiswa[Posisi]!);
+
+  const Konfirmasi: string = (await Tanya("Yakin hapus? (Y/N): ")).trim().toUpperCase();
+  if (Konfirmasi === "Y") {
+    dataMahasiswa.splice(Posisi, 1);
+    console.log("Data berhasil dihapus.");
+  } else {
+    console.log("Penghapusan dibatalkan.");
+  }
+}
+
+// Daftar pilihan filter tambahan yang diterima fitur Search (huruf kecil semua)
+const DaftarFilter: string[] = ["semua", "a", "b", "c", "d", "e", "lulus", "tidak lulus"];
+
+// Memeriksa apakah pilihan filter yang diketik pengguna termasuk daftar yang valid
+function filterValid(Filter: string): boolean {
+  return DaftarFilter.includes(Filter);
+
+}
+// Memeriksa apakah satu mahasiswa cocok dengan filter tambahan
+function cocokFilter(M: Mahasiswa, Filter: string): boolean {
+  // Filter "semua": seluruh data lolos tanpa syarat tambahan
+  if (Filter === "semua") {
+    return true;
+  }
+  // Filter status kelulusan
+  if (Filter === "lulus") {
+    return M.lulus;
+  }
+  if (Filter === "tidak lulus") {
+    return !M.lulus;
+  }
+  // Selain itu dianggap filter huruf mutu (A sampai E)
+  return M.huruf.toLowerCase() === Filter;
+}
+
+// SEARCH: mencari data berdasarkan kata kunci nama dan filter tambahan
+async function cariData(): Promise<void> {
+  const Kata: string = (await Tanya("Kata kunci nama: ")).trim().toLowerCase();
+  const Filter: string = (await Tanya("Filter (semua/A/B/C/D/E/lulus/tidak lulus): ")).trim().toLowerCase();
+  if (!filterValid(Filter)) {
+    console.log("Filter tidak valid. Pilih: semua/A/B/C/D/E/lulus/tidak lulus");
+    return;
+  }
+  const Hasil: Mahasiswa[] = dataMahasiswa.filter(
+    (M) => M.nama.toLowerCase().includes(Kata) && cocokFilter(M, Filter)
+  );
+
+  if (Hasil.length === 0) {
+    console.log("Tidak ada data yang cocok");
+    return;
+  }
+  console.log(`\nDitemukan ${Hasil.length} data:`);
+  Hasil.forEach((M) => tampilBaris(M));
+}
+
+
 // ===================== MENU UTAMA =====================
 function tampilMenu(): void {
   console.log("\n===== SISTEM MANAJEMEN NILAI MAHASISWA =====");
