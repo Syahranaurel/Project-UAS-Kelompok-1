@@ -318,7 +318,14 @@ async function detailData(): Promise<void> {
     console.log("Data tidak ditemukan");
   }
 }
-
+// DELETE: menghapus data mahasiswa berdasarkan NIM dengan konfirmasi
+async function hapusData(): Promise<void> {
+  const Id: string = (await Tanya("Masukkan NIM yang akan dihapus: ")).trim();
+  const Posisi: number = dataMahasiswa.findIndex((M) => M.id === Id);
+  if (Posisi === -1) {
+    console.log("Data tidak ditemukan");
+    return;
+  }
 // ===================== MENU UTAMA =====================
 function tampilMenu(): void {
   console.log("\n===== SISTEM MANAJEMEN NILAI MAHASISWA =====");
