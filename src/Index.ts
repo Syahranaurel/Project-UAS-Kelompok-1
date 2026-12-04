@@ -364,6 +364,14 @@ async function hapusData(): Promise<void> {
   }
 }
 
+// Daftar pilihan filter tambahan yang diterima fitur Search (huruf kecil semua)
+const DaftarFilter: string[] = ["semua", "a", "b", "c", "d", "e", "lulus", "tidak lulus"];
+
+// Memeriksa apakah pilihan filter yang diketik pengguna termasuk daftar yang valid
+function filterValid(Filter: string): boolean {
+  return DaftarFilter.includes(Filter);
+}
+
 // ===================== MENU UTAMA =====================
 function tampilMenu(): void {
   console.log("\n===== SISTEM MANAJEMEN NILAI MAHASISWA =====");
