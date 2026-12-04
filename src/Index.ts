@@ -409,6 +409,7 @@ async function cariData(): Promise<void> {
   Hasil.forEach((M) => tampilBaris(M));
 }
 
+
 // ===================== MENU UTAMA =====================
 function tampilMenu(): void {
   console.log("\n===== SISTEM MANAJEMEN NILAI MAHASISWA =====");
