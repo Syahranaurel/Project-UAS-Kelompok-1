@@ -430,40 +430,15 @@ async function mainMenu(): Promise<void> {
     tampilMenu();
     Pilihan = keAngka(await Tanya("Pilih menu: "));
 
-        // Memilih aksi sesuai angka menu yang dimasukkan pengguna
-    switch (Pilihan) {
-      // Fitur Create akan dibuat di Progress 3
-      case 1:
-        console.log("Fitur Tambah Data tersedia di progress selanjutnya.");
-        break;
-      // Fitur Read (tampil semua) akan dibuat di Progress 4
-      case 2:
-        console.log("Fitur Tampilkan Semua tersedia di progress selanjutnya.");
-        break;
-      // Fitur Read (detail by ID) akan dibuat di Progress 4
-      case 3:
-        console.log("Fitur Detail by ID tersedia di progress selanjutnya.");
-        break;
-      // Fitur Update akan dibuat di Progress 5
-      case 4:
-        console.log("Fitur Ubah Data tersedia di progress selanjutnya.");
-        break;
-      // Fitur Delete akan dibuat di Progress 5
-      case 5:
-        console.log("Fitur Hapus Data tersedia di progress selanjutnya.");
-        break;
-      // Fitur Search akan dibuat di Progress 6
-      case 6:
-        console.log("Fitur Cari Data tersedia di progress selanjutnya.");
-        break;
-      // Pilihan 0 menghentikan perulangan menu
-      case 0:
-        console.log("Terima kasih, program selesai.");
-        break;
-      // Angka lain atau input bukan angka dianggap tidak valid
-      default:
-        console.log("Menu tidak valid");
-        break;
+   switch (Pilihan) {
+      case 1: await tambahData(); break;
+      case 2: tampilSemuaData(); break;
+      case 3: await detailData(); break;
+      case 4: await ubahData(); break;
+      case 5: await hapusData(); break;
+      case 6: await cariData(); break;
+      case 0: console.log("Terima kasih, program selesai."); break;
+      default: console.log("Menu tidak valid"); break;
     }
   } while (Pilihan !== 0);
 
